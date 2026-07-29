@@ -28,4 +28,10 @@ export class CreateCommentDto {
   @IsOptional()
   @IsInt()
   parentId?: number;
+
+  @IsString()
+  captchaId: string;
+
+  @IsString()
+  captchaText: string;
 }

@@ -1,7 +1,10 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateCommentDto } from './dto/create-comment.dto';
 import { GetCommentsDto } from './dto/get-comments.dto';
+import { CaptchaService } from '../captcha/captcha.service';
+import sanitizeHtml from 'sanitize-html';
+
 import { Comment } from '@prisma/client';
 
 type CommentWithReplies = Comment & {
@@ -10,11 +13,32 @@ type CommentWithReplies = Comment & {
 
 @Injectable()
 export class CommentsService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private captchaService: CaptchaService,
+  ) {}
 
   create(createCommentDto: CreateCommentDto) {
+    const isValidCaptcha = this.captchaService.validateCaptcha(
+      createCommentDto.captchaId,
+      createCommentDto.captchaText,
+    );
+
+    if (!isValidCaptcha) {
+      throw new BadRequestException('Invalid captcha');
+    }
+
     return this.prisma.comment.create({
-      data: createCommentDto,
+      data: {
+        userName: createCommentDto.userName,
+        email: createCommentDto.email,
+        homePage: createCommentDto.homePage,
+        parentId: createCommentDto.parentId,
+        text: sanitizeHtml(createCommentDto.text, {
+          allowedTags: [],
+          allowedAttributes: {},
+        }),
+      },
     });
   }
 
