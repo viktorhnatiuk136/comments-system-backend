@@ -35,8 +35,8 @@ export class CommentsService {
         homePage: createCommentDto.homePage,
         parentId: createCommentDto.parentId,
         text: sanitizeHtml(createCommentDto.text, {
-          allowedTags: [],
-          allowedAttributes: {},
+          allowedTags: ["a", "code", "i", "strong"],
+          allowedAttributes: {a: ["href", "title"],},
         }),
       },
     });
