@@ -1,99 +1,95 @@
-# Comments System Backend
+Comments System Backend
 
 Backend part of the Comments System application.
 
-## Technologies
+Live API
 
-- NestJS
-- Prisma ORM
-- PostgreSQL
-- Docker
-- Docker Compose
-- SVG Captcha
-- sanitize-html
+API URL: https://comments-system-backend.onrender.com
 
-## Features
-
-- Create comments
-- Nested replies
-- CAPTCHA validation
-- Server-side validation
-- HTML sanitization
-- Sorting
-- Pagination
-
-## API Endpoints
-
-### Get comments
-
-```http
+Technologies
+NestJS
+Prisma ORM
+PostgreSQL
+Docker
+Docker Compose
+SVG Captcha
+sanitize-html
+TypeScript
+Features
+Create comments
+Nested replies
+CAPTCHA validation
+Server-side validation
+HTML sanitization
+Sorting by User Name, Email and Date
+Pagination
+REST API
+API Endpoints
+Get comments
 GET /comments
-```
-
-### Create comment
-
-```http
+Create comment
 POST /comments
-```
-
-### Get captcha
-
-```http
+Get CAPTCHA
 GET /captcha
-```
-
-## Project Structure
-
+Project Structure
 src/
 ├── comments/
 ├── captcha/
 ├── prisma/
 ├── app.module.ts
+Installation
 
-## Installation
+Clone the repository:
 
-Clone repository:
-
-```bash
 git clone https://github.com/viktorhnatiuk136/comments-system-backend.git
-```
 
-## Run with Docker
+Install dependencies:
+
+npm install
+
+Create a .env file:
+
+DATABASE_URL=your_postgresql_connection_string
+
+Run the application:
+
+npm run start:dev
+
+The API will be available at:
+
+http://localhost:3000
+Run with Docker
 
 Build and start containers:
 
-```bash
 docker compose up --build -d
-```
 
 Check running containers:
 
-```bash
 docker compose ps
-```
 
 Stop containers:
 
-```bash
 docker compose down
-```
+Database
 
-Backend will be available at:
+The application uses PostgreSQL with Prisma ORM.
 
-```txt
-http://localhost:3000
-```
+Run migrations:
 
-## Database
+npx prisma migrate deploy
 
-Database is PostgreSQL running in Docker container.
+Generate Prisma Client:
 
-Prisma migrations are applied automatically during startup.
-
-## Frontend Repository
+npx prisma generate
+Deployment
+Backend: Render
+Database: PostgreSQL
+Containerization: Docker
+Frontend Repository
 
 https://github.com/viktorhnatiuk136/comments-system-frontend
 
-## Author
+Author
 
 Viktor Hnatiuk
